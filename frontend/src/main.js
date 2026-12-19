@@ -9,7 +9,7 @@ const viewer = new Cesium.Viewer('cesiumContainer', {
   baseLayer: new Cesium.ImageryLayer(
     new Cesium.OpenStreetMapImageryProvider({ url: 'https://tile.openstreetmap.org/' }),
   ),
-  baseLayerPicker: false,
+  baseLayerPicker: true,
   geocoder: false,
   requestRenderMode: true,
 });
@@ -56,7 +56,7 @@ setInterval(() => {
       p.position = pos;
     } else {
       livePoints.set(m.id, points.add({
-        position: pos, pixelSize: 8, color: Cesium.Color.fromCssColorString('#2fbfae'),
+        position: pos, pixelSize: 8, color: Cesium.Color.fromCssColorString('#effb08ff'),
       }));
     }
   }
@@ -114,10 +114,10 @@ async function enterReplay() {
     viewer.entities.add({
       id,
       position,
-      point: { pixelSize: 8, color: Cesium.Color.fromCssColorString('#e0a030') },
+      point: { pixelSize: 8, color: Cesium.Color.fromCssColorString('#e03030ff') },
       path: {
         leadTime: 0, trailTime: 60, width: 2,
-        material: Cesium.Color.fromCssColorString('#e0a030').withAlpha(0.6),
+        material: Cesium.Color.fromCssColorString('#5030e0ff').withAlpha(0.6),
       },
     });
   }
