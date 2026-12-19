@@ -46,14 +46,19 @@ function connectWs() {
 
 // Her mesajda render etmek yerine 200 ms'lik tamponla güncelle
 setInterval(() => {
-  if (mode !== 'live') return pending.clear();
+  if (mode !== 'live'){
+    return pending.clear();
+  }
   for (const m of pending.values()) {
     const pos = Cesium.Cartesian3.fromDegrees(m.lon, m.lat);
     const p = livePoints.get(m.id);
-    if (p) p.position = pos;
-    else livePoints.set(m.id, points.add({
-      position: pos, pixelSize: 8, color: Cesium.Color.fromCssColorString('#2fbfae'),
-    }));
+    if (p) {
+      p.position = pos;
+    } else {
+      livePoints.set(m.id, points.add({
+        position: pos, pixelSize: 8, color: Cesium.Color.fromCssColorString('#2fbfae'),
+      }));
+    }
   }
   pending.clear();
   viewer.scene.requestRender();
